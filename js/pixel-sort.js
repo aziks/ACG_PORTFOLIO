@@ -421,9 +421,15 @@
             observer.observe(container);
         }
 
+        let onScreen = !cfg.gated;
+        new IntersectionObserver(function(entries){
+            onScreen = entries[entries.length - 1].isIntersecting;
+        }).observe(container);
+
         /* ── render loop ── */
         function frame(ts){
             requestAnimationFrame(frame);
+            if(!onScreen) return;
             resize();
             if(!imgLoaded || !fboW || !fboH) return;
 

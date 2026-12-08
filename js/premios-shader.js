@@ -110,9 +110,15 @@
     /* ════════════════════════════════════════════════
        RENDER LOOP
     ════════════════════════════════════════════════ */
+    let onScreen = false;
+    new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+    }).observe(container);
+
     const t0 = performance.now();
     function frame(ts) {
         requestAnimationFrame(frame);
+        if (!onScreen) return;
         resize();
         if (!canvas.width || !canvas.height) return;
 

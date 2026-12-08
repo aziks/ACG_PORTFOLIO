@@ -2,32 +2,7 @@
    ACG — Adrián Cano González · Dossier Artístico
    ============================================================ */
 
-/* ── FONTS ── */
-@font-face {
-    font-family: "Host Grotesk";
-    src: url("/home/claude/fonts/HostGrotesk-Light.ttf") format("truetype");
-    font-weight: 300;
-}
-@font-face {
-    font-family: "Host Grotesk";
-    src: url("/home/claude/fonts/HostGrotesk-Regular.ttf") format("truetype");
-    font-weight: 400;
-}
-@font-face {
-    font-family: "Host Grotesk";
-    src: url("/home/claude/fonts/HostGrotesk-Medium.ttf") format("truetype");
-    font-weight: 500;
-}
-@font-face {
-    font-family: "Host Grotesk";
-    src: url("/home/claude/fonts/HostGrotesk-Bold.ttf") format("truetype");
-    font-weight: 700;
-}
-@font-face {
-    font-family: "Datatype";
-    src: url("/home/claude/fonts/Datatype-Regular.ttf") format("truetype");
-    font-weight: 400;
-}
+/* ── FONTS ── (Host Grotesk y Datatype vienen de Google Fonts, ver <head>) */
 @font-face {
     font-family: "Robocops";
     src: url("../fonts/robocops-font/RobocopsDemo-womAz.otf") format("opentype");
@@ -151,6 +126,10 @@ body {
     flex: 0 0 40%;
     width: 40%;
     min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-content: safe center;
     padding: 32px 28px;
     page-break-after: always;
     position: relative;
@@ -754,6 +733,134 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+/* ══════════════════════════════════════════
+   USERAGENT — página de proyecto (useragent.html)
+   texto fijo a la izquierda, media a la derecha (scroll)
+   ══════════════════════════════════════════ */
+.ua-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-family: "Datatype", monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ua-back {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.ua-back:hover {
+    color: var(--accent);
+}
+
+.ua-status {
+    color: var(--highlight);
+}
+
+.ua-cont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+}
+
+.ua-media {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    min-height: calc(100vh - 45px);
+}
+
+.media-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.media-slot {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.media-slot--video {
+    aspect-ratio: 16 / 9;
+}
+
+.media-slot--square {
+    aspect-ratio: 1 / 1;
+}
+
+.media-slot img,
+.media-slot video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-slot--empty {
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-slot-label {
+    font-family: "Datatype", monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ua-text.page {
+    width: auto;
+    position: sticky;
+    top: 45px;
+    min-height: 0;
+    height: calc(100vh - 45px);
+    overflow-y: auto;
+}
+
+.ua-text .page-footer {
+    position: static;
+    margin-top: 32px;
+}
+
+@media screen and (max-width: 1024px) {
+    .ua-cont {
+        grid-template-columns: 1fr;
+    }
+
+    .ua-text.page {
+        position: static;
+        height: auto;
+        order: 1;
+    }
+
+    .ua-media {
+        order: 2;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        min-height: 0;
+    }
 }
 
 /* ══════════════════════════════════════════
