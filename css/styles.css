@@ -273,7 +273,7 @@ body {
 }
 
 .cover-alias {
-    font-family: monospace;
+    font-family: "JetBrains Mono", monospace;
     font-size: 1.1rem;
     color: var(--secondary);
     letter-spacing: 0.12em;
@@ -434,7 +434,7 @@ body {
 }
 
 .project-alias {
-    font-family: "Datatype", monospace;
+    font-family: "JetBrains Mono", monospace;
     font-size: 0.6rem;
     color: var(--highlight);
     letter-spacing: 0.1em;
