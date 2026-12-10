@@ -265,19 +265,19 @@ body {
 
 .cover-fullname {
     font-family: "Host Grotesk", sans-serif;
-    font-size: 1.1rem;
+    font-size: 0.75rem;
     font-weight: bold;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    margin-bottom: 8px;
-    color: var(--secondary);
+    color: var(--highlight);
 }
 
 .cover-alias {
-    font-family: "Datatype", monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--secondary);
     letter-spacing: 0.12em;
+    margin-bottom: 8px;
 }
 
 .cover-desc {
@@ -837,6 +837,8 @@ body {
     min-height: 0;
     height: calc(100vh - 45px);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 }
 
 .ua-text .page-footer {
